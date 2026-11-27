@@ -22,13 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.mruby_version == 'master' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Clone mruby ${{ matrix.mruby_version }}
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mruby/mruby
           ref: ${{ matrix.mruby_version }}
           path: mruby
+          persist-credentials: false
       - name: Build & test
         env:
           MRUBY_CONFIG: ${{ github.workspace }}/.ci_build_config.rb
